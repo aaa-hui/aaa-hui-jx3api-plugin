@@ -1,0 +1,36 @@
+{
+  "name": "@local/dsh-plugin-jx3api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JX3API 剑网3数据查询插件：让 QQ 机器人和其他 DSH 会话通过工具只读查询开服、日常、金价、角色、奇遇等数据。",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "src",
+    "data",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/catalog.test.mjs test/query.test.mjs test/tokens.test.mjs test/tools.test.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

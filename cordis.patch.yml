@@ -1,0 +1,10 @@
+- insert:
+    - id: jx3api
+      name: '@local/dsh-plugin-jx3api'
+      config:
+        baseUrl: https://www.jx3api.com
+        timeoutMs: 15000
+        maxBytes: 524288
+        defaultServer: ''
+        disabledEndpoints:
+          - /sound/converter
