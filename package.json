@@ -1,10 +1,28 @@
 {
-  "name": "@local/dsh-plugin-jx3api",
+  "name": "dsh-plugin-jx3api",
   "version": "1.0.0",
-  "private": true,
-  "description": "JX3API 剑网3数据查询插件：让 QQ 机器人和其他 DSH 会话通过工具只读查询开服、日常、金价、角色、奇遇等数据。",
+  "description": "剑网3数据查询 DSH 插件：通过 JX3API 让 QQ 机器人和 DSH 会话只读查询开服、日常、金价、角色、奇遇等数据；令牌由每位使用者自行配置。",
   "type": "module",
   "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-pack",
+    "jx3",
+    "jx3api",
+    "剑网3"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaa-hui/aaa-hui-jx3api-plugin.git"
+  },
+  "homepage": "https://github.com/aaa-hui/aaa-hui-jx3api-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/aaa-hui/aaa-hui-jx3api-plugin/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

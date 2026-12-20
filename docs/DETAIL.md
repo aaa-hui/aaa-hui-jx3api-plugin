@@ -40,7 +40,7 @@ Token format: after trimming surrounding whitespace, 1–4096 visible ASCII char
 ```yaml
 - insert:
     - id: jx3api
-      name: '@local/dsh-plugin-jx3api'
+      name: 'dsh-plugin-jx3api'
       config:
         baseUrl: https://www.jx3api.com
         timeoutMs: 15000
