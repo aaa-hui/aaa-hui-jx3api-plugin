@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "JX3 data lookups (JX3API)",
+    "description": "Lets QQ bots and other sessions read JX3 game data through JX3API: server status, daily calendar, gold prices, cosmetics, characters, adventures, raid drops, and more across a catalog of 86 endpoints. Includes Chinese keyword search and credential-backed token management. The speech synthesis endpoint, which requires your own Alibaba Cloud speech keys, is disabled by default.",
+    "detail": "docs/DETAIL.md"
+  }
+}

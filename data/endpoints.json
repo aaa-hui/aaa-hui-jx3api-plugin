@@ -1,0 +1,2580 @@
+{
+  "meta": {
+    "source": "https://www.jx3api.com/openapi",
+    "title": "nicemoe.cn",
+    "version": "1.0.0",
+    "generatedAt": "2026-12-20T11:28:28.160Z",
+    "count": 86
+  },
+  "endpoints": [
+    {
+      "path": "/active/calendar",
+      "title": "活动日历",
+      "tag": "活动日历",
+      "level": 0,
+      "description": "查询每日活动安排及本周秘境、副本信息。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "day：单日日常和本周周报；list：多日日常。北京时间 7 点换日。",
+          "default": "day",
+          "enum": [
+            "day",
+            "list"
+          ],
+          "example": "day"
+        },
+        {
+          "name": "num",
+          "type": "integer",
+          "required": false,
+          "desc": "天数（0～15）。day：距今天数；list：今天前后各 num 天。",
+          "min": 0,
+          "max": 15,
+          "example": 0
+        }
+      ]
+    },
+    {
+      "path": "/active/celebs",
+      "title": "地图活动",
+      "tag": "活动日历",
+      "level": 0,
+      "description": "查询指定地图活动当前及后续的 10 条安排，时间为北京时间。",
+      "auth": "none",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "活动名称：楚天社、云从社、披风会、穹野卫。",
+          "enum": [
+            "楚天社",
+            "云从社",
+            "披风会",
+            "穹野卫"
+          ],
+          "example": "披风会",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/arena/awesome",
+      "title": "名剑排行",
+      "tag": "名剑相关",
+      "level": 1,
+      "description": "查询名剑大会周排行榜。",
+      "auth": "token",
+      "required": [
+        "ticket"
+      ],
+      "sensitiveParams": [
+        "ticket"
+      ],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "排名数量，范围 1～100。",
+          "default": 20,
+          "min": 1,
+          "max": 100,
+          "example": 20
+        },
+        {
+          "name": "mode",
+          "type": "integer",
+          "required": false,
+          "desc": "比赛模式：22、33、55。",
+          "default": 33,
+          "enum": [
+            22,
+            33,
+            55
+          ],
+          "example": 33
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "ticket",
+          "type": "string",
+          "required": true,
+          "desc": "推栏登录标识。",
+          "maxLength": 4096,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/arena/recent",
+      "title": "名剑战绩",
+      "tag": "名剑相关",
+      "level": 1,
+      "description": "查询角色名剑大会表现及近期战绩。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server",
+        "ticket"
+      ],
+      "sensitiveParams": [
+        "ticket"
+      ],
+      "params": [
+        {
+          "name": "mode",
+          "type": "integer",
+          "required": false,
+          "desc": "比赛模式：0 全部，或 22、33、55。",
+          "default": 0,
+          "enum": [
+            0,
+            22,
+            33,
+            55
+          ],
+          "example": 0
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名或角色 ID。",
+          "maxLength": 256,
+          "minLength": 1
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        },
+        {
+          "name": "ticket",
+          "type": "string",
+          "required": true,
+          "desc": "推栏登录标识。",
+          "maxLength": 4096,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/arena/schools",
+      "title": "名剑统计",
+      "tag": "名剑相关",
+      "level": 1,
+      "description": "查询各门派的名剑大会周统计。",
+      "auth": "token",
+      "required": [
+        "ticket"
+      ],
+      "sensitiveParams": [
+        "ticket"
+      ],
+      "params": [
+        {
+          "name": "mode",
+          "type": "integer",
+          "required": false,
+          "desc": "比赛模式：22、33、55。",
+          "default": 33,
+          "enum": [
+            22,
+            33,
+            55
+          ],
+          "example": 33
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "ticket",
+          "type": "string",
+          "required": true,
+          "desc": "推栏登录标识。",
+          "maxLength": 4096,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/auction/records",
+      "title": "阵营拍卖",
+      "tag": "阵营竞拍",
+      "level": 2,
+      "description": "查询阵营拍卖成交记录。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "记录数量，范围 1～100。",
+          "default": 50,
+          "min": 1,
+          "max": 100,
+          "example": 50
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "物品名称，支持部分名称匹配。",
+          "maxLength": 256
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/battle/records",
+      "title": "帮战记录",
+      "tag": "帮战记录",
+      "level": 0,
+      "description": "查询服务器最近 30 场帮战。",
+      "auth": "none",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/calcd/attribute",
+      "title": "装备属性",
+      "tag": "角色属性",
+      "level": 2,
+      "description": "查询角色已收录的装备与属性面板。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "calcd：装备详情与属性面板；其他值：客户端原始装备。",
+          "default": "calcd",
+          "example": "calcd"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/calcd/detail",
+      "title": "装备详情",
+      "tag": "角色属性",
+      "level": 2,
+      "description": "查询角色指定心法及类型的已收录配装。",
+      "auth": "token",
+      "required": [
+        "kungfu",
+        "name",
+        "server",
+        "type"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "calcd：装备详情与属性面板；其他值：客户端原始装备。",
+          "default": "calcd",
+          "example": "calcd"
+        },
+        {
+          "name": "kungfu",
+          "type": "string",
+          "required": true,
+          "desc": "心法完整名称。",
+          "example": "花间游",
+          "minLength": 1
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "desc": "配装类型：秘境挑战、竞技对抗、休闲或通用。",
+          "example": "秘境挑战",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/calcd/records",
+      "title": "装备历史",
+      "tag": "角色属性",
+      "level": 2,
+      "description": "查询角色已收录的配装与赛季。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/card/detail",
+      "title": "名片详情",
+      "tag": "角色名片",
+      "level": 2,
+      "description": "查询角色名片。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/card/random",
+      "title": "随机名片",
+      "tag": "角色名片",
+      "level": 2,
+      "description": "随机获取一张角色名片。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": "体型名称。"
+        },
+        {
+          "name": "force",
+          "type": "string",
+          "required": false,
+          "desc": "门派名称。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名。"
+        }
+      ]
+    },
+    {
+      "path": "/card/record",
+      "title": "名片记录",
+      "tag": "角色名片",
+      "level": 2,
+      "description": "查询已缓存的角色名片。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/card/records",
+      "title": "名片历史",
+      "tag": "角色名片",
+      "level": 2,
+      "description": "查询角色的历史名片。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "like",
+          "type": "boolean",
+          "required": false,
+          "desc": "是否只看已点赞的名片。",
+          "example": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/chitu/records",
+      "title": "今日赤兔",
+      "tag": "赤兔查询",
+      "level": 2,
+      "description": "查询今日赤兔预告与出世记录。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/chitu/week/records",
+      "title": "本周赤兔",
+      "tag": "赤兔查询",
+      "level": 2,
+      "description": "查询本周赤兔预告与出世记录，每周二 07:00（北京时间）重置。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/choice/answer",
+      "title": "答案之书",
+      "tag": "趣味选择",
+      "level": 0,
+      "description": "随机获取一条答案和一句鼓励语。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/choice/drink",
+      "title": "喝什么",
+      "tag": "趣味选择",
+      "level": 0,
+      "description": "随机推荐 2～4 种饮品。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/choice/food",
+      "title": "吃什么",
+      "tag": "趣味选择",
+      "level": 0,
+      "description": "随机推荐 2～4 种食物。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/event/collect",
+      "title": "奇遇汇总",
+      "tag": "角色奇遇",
+      "level": 1,
+      "description": "汇总服务器近期的奇遇次数及最近触发记录。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "num",
+          "type": "integer",
+          "required": false,
+          "desc": "统计最近多少天，范围 1～30。",
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "example": 7
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/event/recent",
+      "title": "近期奇遇",
+      "tag": "角色奇遇",
+      "level": 1,
+      "description": "查询服务器最近的奇遇触发记录。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "记录数量，范围 1～50。",
+          "default": 20,
+          "min": 1,
+          "max": 50,
+          "example": 20
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/event/records",
+      "title": "奇遇记录",
+      "tag": "角色奇遇",
+      "level": 1,
+      "description": "查询角色的奇遇触发记录。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "full",
+          "type": "integer",
+          "required": false,
+          "desc": "1：包含未触发的奇遇。",
+          "default": 0,
+          "enum": [
+            0,
+            1
+          ],
+          "example": 0
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称或区服角色 ID（roleId）。",
+          "maxLength": 256,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/event/statistics",
+      "title": "奇遇统计",
+      "tag": "角色奇遇",
+      "level": 1,
+      "description": "查询指定奇遇最近的触发记录。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "记录数量，范围 1～100。",
+          "default": 20,
+          "min": 1,
+          "max": 100,
+          "example": 20
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "普通或绝世奇遇名称。",
+          "example": "三山四海",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；不填查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/event/strategy",
+      "title": "奇遇攻略",
+      "tag": "角色奇遇",
+      "level": 1,
+      "description": "查询奇遇的分类和等级资料。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "奇遇名称，支持宠物奇遇。",
+          "example": "三山四海",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/exam/search",
+      "title": "科举答案",
+      "tag": "科举搜索",
+      "level": 0,
+      "description": "搜索科举试题及答案。",
+      "auth": "none",
+      "required": [
+        "subject"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，1～20。",
+          "default": 10,
+          "min": 1,
+          "max": 20,
+          "example": 10
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "desc": "题目关键词或拼音，忽略大小写。",
+          "example": "天策",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/firework/records",
+      "title": "烟花记录",
+      "tag": "烟花事件",
+      "level": 2,
+      "description": "查询角色发送或接收的烟花记录。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "每页条数，至少 1 条。",
+          "default": 50,
+          "min": 1,
+          "example": 50
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "example": "角色名",
+          "minLength": 1
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "desc": "页码，从 1 开始。",
+          "default": 1,
+          "min": 1,
+          "example": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/food/list",
+      "title": "小吃小药",
+      "tag": "小吃小药",
+      "level": 0,
+      "description": "查询心法的小吃小药。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "心法全名；留空查询全部。",
+          "example": "花间游"
+        }
+      ]
+    },
+    {
+      "path": "/fraud/detail",
+      "title": "骗子查询",
+      "tag": "骗子查询",
+      "level": 1,
+      "description": "查询角色 UID 对应的骗子记录。",
+      "auth": "token",
+      "required": [
+        "uid"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城"
+        },
+        {
+          "name": "uid",
+          "type": "integer",
+          "required": true,
+          "desc": "角色 UID，100000～4000000000。",
+          "min": 100000,
+          "max": 4000000000,
+          "example": 1000000
+        }
+      ]
+    },
+    {
+      "path": "/home/flower",
+      "title": "家园鲜花",
+      "tag": "家园相关",
+      "level": 0,
+      "description": "查询各家园地图的鲜花收购信息。",
+      "auth": "none",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "map",
+          "type": "string",
+          "required": false,
+          "desc": "地图名称；留空查询全部。",
+          "example": "广陵邑"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "鲜花名称；留空查询全部。",
+          "example": "绣球花"
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/mech/decrypt",
+      "title": "秘境方位",
+      "tag": "秘境方位",
+      "level": 1,
+      "description": "查询当前秘境方位及下次变化的倒计时。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/mentor/search",
+      "title": "师徒列表",
+      "tag": "师徒相关",
+      "level": 1,
+      "description": "查询服务器的师徒招募信息。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "keyword",
+          "type": "string",
+          "required": false,
+          "desc": "匹配角色名或留言；留空或 0 不筛选。"
+        },
+        {
+          "name": "label",
+          "type": "integer",
+          "required": false,
+          "desc": "1：师傅收徒；2：徒弟拜师。",
+          "default": 1,
+          "min": 1,
+          "max": 2,
+          "example": 1
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，1～500；超量随机抽取。",
+          "default": 50,
+          "min": 1,
+          "max": 500,
+          "example": 50
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/monster/forward",
+      "title": "百战首领",
+      "tag": "百战记录",
+      "level": 2,
+      "description": "查询本周百战首领、技能及效果。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/monster/records",
+      "title": "角色百战",
+      "tag": "百战记录",
+      "level": 2,
+      "description": "查询角色的百战技能、体力、精力和场次。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名或角色 ID。",
+          "maxLength": 256,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/news/announce",
+      "title": "维护公告",
+      "tag": "新闻公告",
+      "level": 0,
+      "description": "查询游戏维护更新公告。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量（1～50）。",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "example": 10
+        }
+      ]
+    },
+    {
+      "path": "/news/records",
+      "title": "新闻资讯",
+      "tag": "新闻公告",
+      "level": 0,
+      "description": "查询最新游戏新闻资讯。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量（1～50）。",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "example": 10
+        }
+      ]
+    },
+    {
+      "path": "/raid/rewards",
+      "title": "副本掉落",
+      "tag": "秘境掉落",
+      "level": 1,
+      "description": "按副本名称与难度查询首领列表及完整掉落清单。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "boss",
+          "type": "string",
+          "required": false,
+          "desc": "首领名称，留空返回该副本全部首领。",
+          "example": "突利和顺"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "副本名称或难度简称，留空默认当季最新团本最高难度；难度与副本名有无空格均可，支持如 洛阳之战、25人普通洛阳之战、洛阳之战25pt、25pt、pt、yx、10pt、yx冷龙峰。",
+          "example": "25人英雄洛阳之战"
+        }
+      ]
+    },
+    {
+      "path": "/raid/simulate",
+      "title": "模拟黑本",
+      "tag": "秘境掉落",
+      "level": 1,
+      "description": "按副本名称或难度简称模拟各首领的一次团本掉落。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "boss",
+          "type": "string",
+          "required": false,
+          "desc": "首领名称，留空返回该副本全部首领。",
+          "example": "突利和顺"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "副本名称或难度简称，留空默认当季最新团本最高难度；难度与副本名有无空格均可，支持如 洛阳之战、25人普通洛阳之战、洛阳之战25pt、25pt、pt、yx、10pt、yx冷龙峰。",
+          "example": "25人英雄洛阳之战"
+        }
+      ]
+    },
+    {
+      "path": "/ranch/chat",
+      "title": "马场预告",
+      "tag": "马场查询",
+      "level": 2,
+      "description": "查询各地图 NPC 播报的马匹预计出世时间。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/ranch/records",
+      "title": "马场事件",
+      "tag": "马场查询",
+      "level": 1,
+      "description": "查询马场预告及本周期赤兔、的卢出世情况。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "expired",
+          "type": "integer",
+          "required": false,
+          "desc": "过期预告：0 隐藏，1 无有效预告时显示。",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "example": 0
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/rank/battle",
+      "title": "绝境战场",
+      "tag": "排行榜单",
+      "level": 1,
+      "description": "查询绝境战场榜单。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "可选值：绝境名士录、龙门天命榜、荒漠霸王榜、独步尊者榜、喋血枭雄录、佛系圣手榜、瀚海兵甲榜。",
+          "example": "绝境名士录",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/castle",
+      "title": "据点贡献",
+      "tag": "排行榜单",
+      "level": 1,
+      "description": "查询据点贡献榜。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "可选值：不空关、世外坡、凛风堡、凤鸣堡、千岩关、卧龙坡、啖杏林、大理山城、惊虬谷、扶风郡、日月崖、枫湖寨、武王城、澜沧城、激流坞、烈日岗、盘龙坞、神池岭、秋雨堡、红莲岗、逐鹿坪、金门关、霜戈堡、青云坞、飞沙关、龙门镇。",
+          "example": "不空关",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/contest",
+      "title": "武林争霸",
+      "tag": "排行榜单",
+      "level": 2,
+      "description": "查询指定阵营的武林争霸榜单。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "camp",
+          "type": "integer",
+          "required": false,
+          "desc": "1：浩气盟；2：恶人谷。",
+          "default": 1,
+          "enum": [
+            1,
+            2
+          ],
+          "example": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/guild",
+      "title": "帮会排行",
+      "tag": "排行榜单",
+      "level": 1,
+      "description": "查询帮会排行与战功榜。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "可选值：恶人神兵宝甲五十强、恶人爱心帮会五十强、浩气神兵宝甲五十强、浩气爱心帮会五十强、本周浩气五十强、本周恶人五十强、赛季浩气五十强、赛季恶人五十强、上周浩气五十强、上周恶人五十强。",
+          "example": "本周浩气五十强",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/jianghu",
+      "title": "江湖排行",
+      "tag": "排行榜单",
+      "level": 2,
+      "description": "查询江湖浪客与捕快荣誉榜。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "可选值：江湖浪客榜、捕快荣誉榜。",
+          "example": "江湖浪客榜",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/ladder",
+      "title": "跨服名剑",
+      "tag": "排行榜单",
+      "level": 2,
+      "description": "查询跨服名剑榜单。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "mode",
+          "type": "integer",
+          "required": false,
+          "desc": "0：2v2；1：3v3；2：5v5。",
+          "default": 0,
+          "min": 0,
+          "max": 2,
+          "example": 0
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/records",
+      "title": "个人排行",
+      "tag": "排行榜单",
+      "level": 1,
+      "description": "查询个人排行与贡献榜。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "可选值：老江湖五十强、庐园广记一百强、兵甲藏家五十强、薪火相传五十强、名师五十强、名士五十强、恶人后勤一百强、浩气后勤一百强、恶人英雄五十强、浩气英雄五十强、本周恶人一百强、本周浩气一百强。",
+          "example": "老江湖五十强",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/trials",
+      "title": "试炼之地",
+      "tag": "排行榜单",
+      "level": 1,
+      "description": "查询指定心法的试炼之地榜单。",
+      "auth": "token",
+      "required": [
+        "kungfu"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "kungfu",
+          "type": "string",
+          "required": true,
+          "desc": "心法名称，含悟的榜单需带「·悟」。",
+          "example": "藏剑",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/rank/wanted",
+      "title": "决斗挑战",
+      "tag": "排行榜单",
+      "level": 2,
+      "description": "查询公开或私密的决斗挑战榜单。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "mode",
+          "type": "integer",
+          "required": false,
+          "desc": "1：公开；2：私密。",
+          "default": 1,
+          "enum": [
+            1,
+            2
+          ],
+          "example": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/recruit/search",
+      "title": "团队招募",
+      "tag": "团队招募",
+      "level": 1,
+      "description": "查询服务器的团队招募信息。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "keyword",
+          "type": "string",
+          "required": false,
+          "desc": "匹配活动、团长或内容；留空或 0 不筛选。"
+        },
+        {
+          "name": "label",
+          "type": "integer",
+          "required": false,
+          "desc": "1：本服；2：跨服；3：本服+跨服。",
+          "default": 1,
+          "min": 1,
+          "max": 3,
+          "example": 1
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，20～500。",
+          "default": 50,
+          "min": 20,
+          "max": 500,
+          "example": 50
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/reward/statistics",
+      "title": "掉落统计",
+      "tag": "掉落统计",
+      "level": 1,
+      "description": "查询物品的掉落记录。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，1～100。",
+          "default": 20,
+          "min": 1,
+          "max": 100,
+          "example": 20
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "物品名称，支持部分匹配。",
+          "example": "玄晶",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城"
+        }
+      ]
+    },
+    {
+      "path": "/role/achievement",
+      "title": "资历分布",
+      "tag": "资历分布",
+      "level": 2,
+      "description": "查询已在剑网3魔盒绑定角色的成就和资历分布。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "class",
+          "type": "integer",
+          "required": false,
+          "desc": "1：江湖行；2：独步江湖；3：合并。省略时使用 class_。",
+          "example": 1
+        },
+        {
+          "name": "class_",
+          "type": "integer",
+          "required": false,
+          "desc": "分类参数别名，仅在未传 class 时生效，取值 1、2、3。",
+          "default": 1,
+          "example": 1
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称。",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        },
+        {
+          "name": "subclass",
+          "type": "string",
+          "required": false,
+          "desc": "仅筛选 total，未匹配时保留完整分类。"
+        }
+      ]
+    },
+    {
+      "path": "/role/detail",
+      "title": "角色详情",
+      "tag": "角色信息",
+      "level": 1,
+      "description": "查询角色资料及角色名和帮会历史。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名称或角色 ID。",
+          "maxLength": 256,
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/sand/records",
+      "title": "沙盘据点",
+      "tag": "阵营沙盘",
+      "level": 1,
+      "description": "查询据点归属及本周祭祀次数。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "maxLength": 64,
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/saohua/content",
+      "title": "舔狗日志",
+      "tag": "骚话语录",
+      "level": 0,
+      "description": "随机获取一条舔狗日志。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/saohua/context",
+      "title": "分类语录",
+      "tag": "骚话语录",
+      "level": 2,
+      "description": "按分类随机获取一条语录。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "语录分类，如疯狂星期四、彩虹屁、毒鸡汤、朋友圈。",
+          "example": "疯狂星期四",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/saohua/random",
+      "title": "随机骚话",
+      "tag": "骚话语录",
+      "level": 0,
+      "description": "随机获取一条骚话。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/saohua/zhanan",
+      "title": "渣男语录",
+      "tag": "骚话语录",
+      "level": 0,
+      "description": "随机获取一条渣男语录。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/school/matrix",
+      "title": "阵法列表",
+      "tag": "心法配装",
+      "level": 1,
+      "description": "查询心法的阵法列表。",
+      "auth": "token",
+      "required": [
+        "kungfu"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "kungfu",
+          "type": "string",
+          "required": true,
+          "desc": "心法完整名称，忽略首尾空白。",
+          "example": "花间游",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/school/search",
+      "title": "配装搜索",
+      "tag": "心法配装",
+      "level": 2,
+      "description": "查询指定心法的推荐配装。",
+      "auth": "token",
+      "required": [
+        "name",
+        "ticket"
+      ],
+      "sensitiveParams": [
+        "ticket"
+      ],
+      "params": [
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "玩法标签，如 PVE、PVP；留空查询全部。",
+          "example": "PVE"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "心法全名。",
+          "example": "太虚剑意",
+          "minLength": 1
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "SCF 节点，请求头优先。"
+        },
+        {
+          "name": "ticket",
+          "type": "string",
+          "required": true,
+          "desc": "推栏标识。",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/school/seniority",
+      "title": "资历榜单",
+      "tag": "心法配装",
+      "level": 1,
+      "description": "查询全服或指定服务器、门派的资历前 100 名。",
+      "auth": "token",
+      "required": [
+        "ticket"
+      ],
+      "sensitiveParams": [
+        "ticket"
+      ],
+      "params": [
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "SCF 节点，请求头优先。"
+        },
+        {
+          "name": "school",
+          "type": "string",
+          "required": false,
+          "desc": "门派名称，ALL 表示全部门派。",
+          "default": "ALL",
+          "example": "ALL"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名，ALL 表示全服。",
+          "default": "ALL",
+          "example": "ALL"
+        },
+        {
+          "name": "ticket",
+          "type": "string",
+          "required": true,
+          "desc": "推栏标识。",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/school/skills",
+      "title": "技能列表",
+      "tag": "心法配装",
+      "level": 1,
+      "description": "查询心法的技能列表。",
+      "auth": "token",
+      "required": [
+        "kungfu"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "kungfu",
+          "type": "string",
+          "required": true,
+          "desc": "心法完整名称，忽略首尾空白。",
+          "example": "花间游",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/school/talent",
+      "title": "奇穴列表",
+      "tag": "心法配装",
+      "level": 1,
+      "description": "查询心法的奇穴列表。",
+      "auth": "token",
+      "required": [
+        "kungfu"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "kungfu",
+          "type": "string",
+          "required": true,
+          "desc": "心法完整名称，忽略首尾空白。",
+          "example": "花间游",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/server/search",
+      "title": "服务器搜索",
+      "tag": "大区状态",
+      "level": 0,
+      "description": "查询名称对应的主服务器。",
+      "auth": "none",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、玩家别名或次服名，精确匹配。",
+          "example": "华乾",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/server/status/check",
+      "title": "大区状态",
+      "tag": "大区状态",
+      "level": 0,
+      "description": "查询服务器的开服或在线状态。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全部。",
+          "example": "长安城",
+          "maxLength": 64
+        },
+        {
+          "name": "type",
+          "type": "integer",
+          "required": false,
+          "desc": "1：开关服记录；其他整数：官方在线状态。",
+          "default": 1,
+          "example": 1
+        }
+      ]
+    },
+    {
+      "path": "/server/version/check",
+      "title": "版本号",
+      "tag": "大区状态",
+      "level": 0,
+      "description": "查询游戏最新版本及更新包大小。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/share/stay",
+      "title": "蹲宠查询",
+      "tag": "蹲宠查询",
+      "level": 2,
+      "description": "查询宠物最近触发时间及刷新信息。",
+      "auth": "token",
+      "required": [
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/skill/calculate",
+      "title": "急速计算",
+      "tag": "急速计算",
+      "level": 2,
+      "description": "计算技能在各急速档位的读条时长。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "cooldown",
+          "type": "number",
+          "required": false,
+          "desc": "技能原始时长，单位秒。",
+          "default": 1.5,
+          "example": 1.5
+        }
+      ]
+    },
+    {
+      "path": "/skill/rework",
+      "title": "技改记录",
+      "tag": "急速计算",
+      "level": 0,
+      "description": "查询官方武学调整公告。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        }
+      ]
+    },
+    {
+      "path": "/sound/converter",
+      "title": "语音合成",
+      "tag": "语音合成",
+      "level": 0,
+      "description": "将文字转换为阿里云语音播放地址。",
+      "auth": "none",
+      "required": [
+        "access",
+        "appkey",
+        "secret",
+        "text"
+      ],
+      "sensitiveParams": [
+        "access",
+        "appkey",
+        "secret"
+      ],
+      "params": [
+        {
+          "name": "access",
+          "type": "string",
+          "required": true,
+          "desc": "阿里云 AccessKeyId。",
+          "minLength": 1
+        },
+        {
+          "name": "appkey",
+          "type": "string",
+          "required": true,
+          "desc": "阿里云语音项目 AppKey。",
+          "minLength": 1
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "音频编码。",
+          "default": "mp3"
+        },
+        {
+          "name": "pitch_rate",
+          "type": "string",
+          "required": false,
+          "desc": "语调，-500～500。",
+          "default": "0"
+        },
+        {
+          "name": "sample_rate",
+          "type": "integer",
+          "required": false,
+          "desc": "采样率，单位 Hz。",
+          "default": 16000
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "required": true,
+          "desc": "阿里云 AccessKeySecret。",
+          "minLength": 1
+        },
+        {
+          "name": "speech_rate",
+          "type": "string",
+          "required": false,
+          "desc": "语速，-500～500。",
+          "default": "0"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "合成的文字。",
+          "minLength": 1
+        },
+        {
+          "name": "voice",
+          "type": "string",
+          "required": false,
+          "desc": "发音人。",
+          "default": "Aitong"
+        },
+        {
+          "name": "volume",
+          "type": "string",
+          "required": false,
+          "desc": "音量，0～100。",
+          "default": "50"
+        }
+      ]
+    },
+    {
+      "path": "/steed/records",
+      "title": "的卢拍卖",
+      "tag": "的卢拍卖",
+      "level": 2,
+      "description": "查询的卢出世、捕获与拍卖记录。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；填写取最近 15 条，留空取各服最新一条。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    },
+    {
+      "path": "/tieba/item/records",
+      "title": "外观记录",
+      "tag": "百度贴吧",
+      "level": 1,
+      "description": "查询贴吧中的外观交易记录。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，1～50。",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "example": 10
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "物品名称，支持分词搜索。",
+          "example": "不染",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城"
+        }
+      ]
+    },
+    {
+      "path": "/tieba/item/sales",
+      "title": "贴吧物价",
+      "tag": "百度贴吧",
+      "level": 1,
+      "description": "查询物品在贴吧及其他渠道的最近价格记录。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "物品完整名称。",
+          "example": "不染",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/tieba/random",
+      "title": "随机帖子",
+      "tag": "百度贴吧",
+      "level": 1,
+      "description": "按类型随机查询近 31 天的贴吧帖子。",
+      "auth": "token",
+      "required": [
+        "tags"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，1～50。",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "example": 10
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城"
+        },
+        {
+          "name": "tags",
+          "type": "string",
+          "required": true,
+          "desc": "帖子类型。",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/trade/demon",
+      "title": "金价行情",
+      "tag": "物价交易",
+      "level": 1,
+      "description": "查询各渠道的金币价格。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "单服返回数量，1～100。",
+          "default": 10,
+          "min": 1,
+          "max": 100,
+          "example": 10
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询各服最新金价。",
+          "example": "长安城"
+        }
+      ]
+    },
+    {
+      "path": "/trade/item/records",
+      "title": "外观价格",
+      "tag": "物价交易",
+      "level": 1,
+      "description": "按物品全名查询成交价和寄售挂单。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "物品完整名称。",
+          "example": "不染",
+          "minLength": 1
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "SCF 节点，请求头优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；填写后增加该服成交记录。",
+          "example": "长安城"
+        }
+      ]
+    },
+    {
+      "path": "/trade/item/search",
+      "title": "外观搜索",
+      "tag": "物价交易",
+      "level": 1,
+      "description": "搜索外观及其基础资料。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "物品名称或别名，最多返回 20 项。",
+          "example": "不染",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/trade/manufacture",
+      "title": "配方成本",
+      "tag": "物价交易",
+      "level": 2,
+      "description": "按成品名、配方名或完整物品编号查询制造配方、材料明细及单次制作成本。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "成品名、配方名或完整物品编号，如 5_76622。",
+          "example": "路菜",
+          "minLength": 1
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/trade/records",
+      "title": "物品价格",
+      "tag": "物价交易",
+      "level": 1,
+      "description": "按物品名称或别名查询成交价和寄售挂单。",
+      "auth": "token",
+      "required": [
+        "name"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "物品名称或别名。",
+          "example": "不染",
+          "minLength": 1
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "SCF 节点，请求头优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；填写后增加该服成交记录。",
+          "example": "长安城"
+        }
+      ]
+    },
+    {
+      "path": "/trade/wanbaolou",
+      "title": "编号搜索",
+      "tag": "物价交易",
+      "level": 2,
+      "description": "按万宝楼角色编号查询寄售角色详情。",
+      "auth": "token",
+      "required": [
+        "id"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": "万宝楼角色编号。",
+          "minLength": 1
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "SCF 节点，请求头优先。"
+        }
+      ]
+    },
+    {
+      "path": "/trial/bosses",
+      "title": "秒伤计算",
+      "tag": "试炼之地",
+      "level": 1,
+      "description": "查询当前赛季指定层数的首领血量与通关秒伤。",
+      "auth": "token",
+      "required": [
+        "floor"
+      ],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "floor",
+          "type": "integer",
+          "required": true,
+          "desc": "试炼层数，1～120。",
+          "min": 1,
+          "max": 120,
+          "example": 20
+        }
+      ]
+    },
+    {
+      "path": "/trial/seasons",
+      "title": "赛季列表",
+      "tag": "试炼之地",
+      "level": 1,
+      "description": "查询当前试炼赛季及首领顺序。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": []
+    },
+    {
+      "path": "/trial/simulate",
+      "title": "试炼翻牌",
+      "tag": "试炼之地",
+      "level": 1,
+      "description": "按试炼层数或翻牌次数模拟试炼之地 5 选 1 翻牌奖励。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "desc": "翻牌次数，1～20，留空默认 3；未传 levels 时按 1..count 层依次翻牌，传单层 levels 时重复该层 count 次。",
+          "example": 3
+        },
+        {
+          "name": "levels",
+          "type": "string",
+          "required": false,
+          "desc": "指定各轮攻打层数，支持逗号或空格分隔，如 1,2,3 或 18,19,20 或 20。",
+          "example": "1,2,3"
+        }
+      ]
+    },
+    {
+      "path": "/tuilan/card/detail",
+      "title": "推栏名片",
+      "tag": "角色名片",
+      "level": 2,
+      "description": "查询推栏角色名片图片与获赞数。",
+      "auth": "token",
+      "required": [
+        "name",
+        "server",
+        "ticket"
+      ],
+      "sensitiveParams": [
+        "ticket"
+      ],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "角色名或角色 ID。",
+          "minLength": 1
+        },
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "desc": "主服名、别名或次服名。",
+          "example": "长安城",
+          "minLength": 1
+        },
+        {
+          "name": "ticket",
+          "type": "string",
+          "required": true,
+          "desc": "推栏登录标识。",
+          "minLength": 1
+        }
+      ]
+    },
+    {
+      "path": "/voice/channels",
+      "title": "统战语音",
+      "tag": "语音频道",
+      "level": 0,
+      "description": "查询统战 YY 频道的在线主播。",
+      "auth": "none",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "node",
+          "type": "string",
+          "required": false,
+          "desc": "自定义 SCF 节点，请求头 node 优先。"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询各服各阵营的首个频道。",
+          "example": "长安城"
+        }
+      ]
+    },
+    {
+      "path": "/weibo/records",
+      "title": "微博动态",
+      "tag": "新浪微博",
+      "level": 1,
+      "description": "查询最新微博动态。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "返回数量，1～50。",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "example": 10
+        }
+      ]
+    },
+    {
+      "path": "/wicked/records",
+      "title": "诛恶事件",
+      "tag": "诛恶事件",
+      "level": 2,
+      "description": "查询诛恶事件刷新记录。",
+      "auth": "token",
+      "required": [],
+      "sensitiveParams": [],
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "记录数量，范围 1～100。",
+          "default": 20,
+          "min": 1,
+          "max": 100,
+          "example": 20
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "主服名、别名或次服名；留空查询全服。",
+          "example": "长安城",
+          "maxLength": 64
+        }
+      ]
+    }
+  ]
+}
